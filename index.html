@@ -3,53 +3,51 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>Kidlin's Law - WebAR</title>
+  <title>Kidlin's Law — Interactive AR</title>
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 </head>
-<body style="margin: 0; padding: 0; overflow: hidden; font-family: sans-serif; background-color: #000;">
+<body style="margin: 0; padding: 0; overflow: hidden; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background-color: #090d16; user-select: none;">
 
-  <!-- वरचा माहिती पट्टा -->
-  <div style="position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; background: linear-gradient(180deg, rgba(15,23,42,0.9) 0%, rgba(15,23,42,0) 100%); color: #ffffff; padding: 14px 16px; box-sizing: border-box; text-align: center; pointer-events: none;">
-    <div style="font-size: 18px; font-weight: bold; color: #fbbf24;">
-      💡 किडलिन्स लॉ (Kidlin's Law)
+  <!-- १. वरचा आधुनिक मिनिमल हेडर (Floating Glass Pill) -->
+  <div style="position: fixed; top: 18px; left: 50%; transform: translateX(-50%); z-index: 1000; width: 90%; max-width: 440px; display: flex; align-items: center; justify-content: space-between; padding: 10px 18px; box-sizing: border-box; background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 999px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35); pointer-events: none;">
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <span id="live-dot" style="width: 8px; height: 8px; border-radius: 50%; background-color: #fbbf24; box-shadow: 0 0 10px #fbbf24; display: inline-block;"></span>
+      <span style="font-size: 14px; font-weight: 600; color: #f8fafc; letter-spacing: 0.4px;">KIDLIN'S LAW</span>
     </div>
-    <div id="status-text" style="font-size: 13px; color: #e2e8f0; margin-top: 4px;">
-      कॅमेरा चित्रावर धरा...
+    <span id="status-badge" style="font-size: 11.5px; font-weight: 500; color: #cbd5e1; letter-spacing: 0.3px;">
+      स्कॅनसाठी तयार
+    </span>
+  </div>
+
+  <!-- २. मध्यभागी नाजूक स्कॅनिंग फ्रेम (स्कॅन झाल्यावर आपोआप अदृश्य होईल) -->
+  <div id="scan-guide" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 78vw; max-width: 340px; aspect-ratio: 16 / 9; z-index: 900; pointer-events: none; transition: opacity 0.4s ease;">
+    <!-- चार कोपरे -->
+    <div style="position: absolute; top: 0; left: 0; width: 22px; height: 22px; border-top: 2.5px solid rgba(251, 191, 36, 0.85); border-left: 2.5px solid rgba(251, 191, 36, 0.85); border-top-left-radius: 12px;"></div>
+    <div style="position: absolute; top: 0; right: 0; width: 22px; height: 22px; border-top: 2.5px solid rgba(251, 191, 36, 0.85); border-right: 2.5px solid rgba(251, 191, 36, 0.85); border-top-right-radius: 12px;"></div>
+    <div style="position: absolute; bottom: 0; left: 0; width: 22px; height: 22px; border-bottom: 2.5px solid rgba(251, 191, 36, 0.85); border-left: 2.5px solid rgba(251, 191, 36, 0.85); border-bottom-left-radius: 12px;"></div>
+    <div style="position: absolute; bottom: 0; right: 0; width: 22px; height: 22px; border-bottom: 2.5px solid rgba(251, 191, 36, 0.85); border-right: 2.5px solid rgba(251, 191, 36, 0.85); border-bottom-right-radius: 12px;"></div>
+  </div>
+
+  <!-- ३. खालचा आधुनिक संपादकीय कोट पट्टा (कोणतेही बटण नाही) -->
+  <div style="position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); z-index: 1000; width: 90%; max-width: 460px; padding: 14px 20px; box-sizing: border-box; background: linear-gradient(135deg, rgba(15, 23, 42, 0.65) 0%, rgba(30, 41, 59, 0.5) 100%); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 18px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); text-align: center; pointer-events: none;">
+    <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: #fbbf24; font-weight: 600; margin-bottom: 5px;">
+      मानसशास्त्रीय नियम • १
+    </div>
+    <div style="font-size: 13.5px; line-height: 1.55; color: #f1f5f9; font-weight: 400;">
+      “समस्या स्पष्टपणे कागदावर मांडली, की तिचे निम्मे उत्तर तिथेच सापडते.”
     </div>
   </div>
 
-  <!-- खालचा नियम आणि माहिती कार्ड -->
-  <div style="position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); width: 92%; max-width: 480px; z-index: 1000; background-color: rgba(15, 23, 42, 0.88); border: 1px solid #38bdf8; border-radius: 14px; padding: 12px 16px; box-sizing: border-box; color: #f8fafc; text-align: center;">
-    <p style="margin: 0 0 8px 0; font-size: 14px; line-height: 1.5; color: #bae6fd;">
-      <strong style="color: #fde047;">"जर तुम्ही तुमची समस्या स्पष्टपणे कागदावर लिहून काढली, तर तुमची निम्मी समस्या तिथेच सुटते."</strong>
-    </p>
-    <div style="display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;">
-      <button id="play-btn" onclick="forcePlay()" style="background-color: #16a34a; color: #ffffff; border: none; border-radius: 8px; padding: 8px 12px; font-size: 13px; font-weight: bold; cursor: pointer;">
-        ▶ व्हिडिओ प्ले करा
-      </button>
-      <button id="sound-btn" onclick="toggleAudio()" style="background-color: #0284c7; color: #ffffff; border: none; border-radius: 8px; padding: 8px 12px; font-size: 13px; font-weight: bold; cursor: pointer;">
-        🔊 आवाज सुरू करा
-      </button>
-      <button onclick="document.getElementById('tip-box').style.display='block'" style="background-color: #eab308; color: #0f172a; border: none; border-radius: 8px; padding: 8px 12px; font-size: 13px; font-weight: bold; cursor: pointer;">
-        ✍️ उदाहरण
-      </button>
-    </div>
-    <div id="tip-box" style="display: none; margin-top: 10px; padding-top: 8px; border-top: 1px solid #334155; font-size: 12.5px; color: #cbd5e1; text-align: left; line-height: 1.4;">
-      📌 <strong>कृती:</strong> डोक्यात गोंधळ असेल तर एक कागद घ्या आणि नेमका प्रश्न काय आहे ते २ ओळींत लिहा. उत्तर आपोआप सुचू लागेल!
-      <span onclick="document.getElementById('tip-box').style.display='none'" style="color: #f87171; font-weight: bold; float: right; cursor: pointer;">[बंद करा]</span>
-    </div>
-  </div>
-
-  <!-- MindAR Scene -->
+  <!-- ४. MindAR Scene (डिफॉल्ट पांढरा स्कॅनर लपवून आपला कस्टम फ्रेम वापरला आहे) -->
   <a-scene
-    mindar-image="imageTargetSrc: ./targets.mind; autoStart: true; uiScanning: yes;"
+    mindar-image="imageTargetSrc: ./targets.mind; autoStart: true; uiScanning: no; uiLoading: no;"
     color-space="sRGB"
     renderer="colorManagement: true, physicallyCorrectLights"
     vr-mode-ui="enabled: false"
     device-orientation-permission-ui="enabled: false">
 
-    <a-assets timeout="10000">
+    <a-assets timeout="15000">
       <video id="kidlinVideo" src="./kidlin_video.mp4" preload="auto" loop="true" playsinline webkit-playsinline muted crossorigin="anonymous"></video>
     </a-assets>
 
@@ -67,45 +65,53 @@
 
   </a-scene>
 
+  <!-- ५. स्मार्ट ऑटो-प्ले आणि साउंड अनलॉक स्क्रिप्ट -->
   <script>
     const targetEntity = document.getElementById('target-entity');
     const video = document.getElementById('kidlinVideo');
-    const statusText = document.getElementById('status-text');
-    const soundBtn = document.getElementById('sound-btn');
+    const statusBadge = document.getElementById('status-badge');
+    const liveDot = document.getElementById('live-dot');
+    const scanGuide = document.getElementById('scan-guide');
 
+    // युजरने स्क्रीनवर कुठेही एकदा स्पर्श केल्यास ब्राउझरचा ऑडिओ आपोआप अनलॉक होईल
+    document.body.addEventListener('touchstart', () => {
+      if (video.muted) {
+        video.muted = false;
+      }
+    }, { once: true });
+
+    document.body.addEventListener('click', () => {
+      if (video.muted) {
+        video.muted = false;
+      }
+    }, { once: true });
+
+    // चित्र ओळखल्यावर आपोआप व्हिडिओ सुरू आणि फ्रेम गायब
     targetEntity.addEventListener('targetFound', () => {
-      statusText.innerText = '✅ चित्र स्कॅन झाले! व्हिडिओ सुरू आहे...';
-      statusText.style.color = '#4ade80';
-      video.play().catch(err => {
-        statusText.innerText = '⚠️ खालचे "▶ व्हिडिओ प्ले करा" बटन दाबा';
+      statusBadge.innerText = '● लाईव्ह';
+      statusBadge.style.color = '#4ade80';
+      liveDot.style.backgroundColor = '#4ade80';
+      liveDot.style.boxShadow = '0 0 12px #4ade80';
+      scanGuide.style.opacity = '0';
+
+      video.muted = false;
+      video.play().catch(() => {
+        // जर ब्राउझरने आवाज रोखला तर म्युटवर व्हिडिओ नक्की सुरू होईल
+        video.muted = true;
+        video.play();
       });
     });
 
+    // चित्र बाजूला केल्यावर पुन्हा स्कॅन मोड
     targetEntity.addEventListener('targetLost', () => {
-      statusText.innerText = 'कॅमेरा चित्रावर धरा...';
-      statusText.style.color = '#e2e8f0';
+      statusBadge.innerText = 'स्कॅनसाठी तयार';
+      statusBadge.style.color = '#cbd5e1';
+      liveDot.style.backgroundColor = '#fbbf24';
+      liveDot.style.boxShadow = '0 0 10px #fbbf24';
+      scanGuide.style.opacity = '1';
+
       video.pause();
     });
-
-    function forcePlay() {
-      video.muted = false;
-      video.play();
-      soundBtn.innerText = '🔇 आवाज बंद करा';
-      soundBtn.style.backgroundColor = '#16a34a';
-    }
-
-    function toggleAudio() {
-      if (video.muted) {
-        video.muted = false;
-        video.play();
-        soundBtn.innerText = '🔇 आवाज बंद करा';
-        soundBtn.style.backgroundColor = '#16a34a';
-      } else {
-        video.muted = true;
-        soundBtn.innerText = '🔊 आवाज सुरू करा';
-        soundBtn.style.backgroundColor = '#0284c7';
-      }
-    }
   </script>
 
 </body>
