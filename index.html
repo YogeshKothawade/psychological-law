@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Kidlin's Law - WebAR</title>
+  <!-- A-Frame आणि MindAR लायब्ररी -->
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+</head>
+<body style="margin: 0; padding: 0; overflow: hidden; font-family: sans-serif; background-color: #000;">
+
+  <!-- वरचा माहिती पट्टा (Header Overlay) -->
+  <div style="position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; background: linear-gradient(180deg, rgba(15,23,42,0.9) 0%, rgba(15,23,42,0) 100%); color: #ffffff; padding: 14px 16px; box-sizing: border-box; text-align: center; pointer-events: none;">
+    <div style="font-size: 18px; font-weight: bold; color: #fbbf24; letter-spacing: 0.5px;">
+      💡 किडलिन्स लॉ (Kidlin's Law)
+    </div>
+    <div id="status-text" style="font-size: 13px; color: #e2e8f0; margin-top: 4px;">
+      कॅमेरा चित्रावर (Image Target) धरा...
+    </div>
+  </div>
+
+  <!-- खालचा नियम आणि माहिती कार्ड (Bottom Info Card) -->
+  <div style="position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); width: 92%; max-width: 480px; z-index: 1000; background-color: rgba(15, 23, 42, 0.88); border: 1px solid #38bdf8; border-radius: 14px; padding: 12px 16px; box-sizing: border-box; color: #f8fafc; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.6);">
+    <p style="margin: 0 0 8px 0; font-size: 14px; line-height: 1.5; color: #bae6fd;">
+      <strong style="color: #fde047;">"जर तुम्ही तुमची समस्या स्पष्टपणे कागदावर लिहून काढली, तर तुमची निम्मी समस्या तिथेच सुटते."</strong>
+    </p>
+    <div style="display: flex; justify-content: center; gap: 10px;">
+      <button id="sound-btn" onclick="toggleAudio()" style="background-color: #0284c7; color: #ffffff; border: none; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: bold; cursor: pointer;">
+        🔊 आवाज सुरू करा
+      </button>
+      <button onclick="document.getElementById('tip-box').style.display='block'" style="background-color: #eab308; color: #0f172a; border: none; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: bold; cursor: pointer;">
+        ✍️ उदाहरण पहा
+      </button>
+    </div>
+    <!-- छोटे उदाहरण बॉक्स -->
+    <div id="tip-box" style="display: none; margin-top: 10px; padding-top: 8px; border-top: 1px solid #334155; font-size: 12.5px; color: #cbd5e1; text-align: left; line-height: 1.4;">
+      📌 <strong>कृती:</strong> डोक्यात गोंधळ असेल तर एक कागद घ्या आणि नेमका प्रश्न काय आहे ते २ ओळींत लिहा. उत्तर आपोआप सुचू लागेल!
+      <span onclick="document.getElementById('tip-box').style.display='none'" style="color: #f87171; font-weight: bold; float: right; cursor: pointer;">[बंद करा]</span>
+    </div>
+  </div>
+
+  <!-- MindAR Scene -->
+  <a-scene
+    mindar-image="imageTargetSrc: ./targets.mind; autoStart: true; uiScanning: yes;"
+    color-space="sRGB"
+    renderer="colorManagement: true, physicallyCorrectLights"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false">
+
+    <a-assets>
+      <!-- १६:९ व्हिडिओ फाईल -->
+      <video id="kidlinVideo" src="./kidlin_video.mp4" preload="auto" loop="true" playsinline webkit-playsinline muted></video>
+    </a-assets>
+
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+    <!-- Target 0 (पहिले चित्र) -->
+    <a-entity id="target-entity" mindar-image-target="targetIndex: 0">
+      <!-- 16:9 गुणोत्तराचा व्हिडिओ प्लेन (Width: 1, Height: 0.5625) -->
+      <a-video
+        src="#kidlinVideo"
+        position="0 0 0"
+        width="1"
+        height="0.5625"
+        rotation="0 0 0">
+      </a-video>
+    </a-entity>
+
+  </a-scene>
+
+  <!-- व्हिडिओ कंट्रोल स्क्रिप्ट -->
+  <script>
+    const targetEntity = document.getElementById('target-entity');
+    const video = document.getElementById('kidlinVideo');
+    const statusText = document.getElementById('status-text');
+    const soundBtn = document.getElementById('sound-btn');
+
+    // चित्र सापडल्यावर व्हिडिओ प्ले करणे
+    targetEntity.addEventListener('targetFound', () => {
+      statusText.innerText = '✅ चित्र स्कॅन झाले! व्हिडिओ सुरू आहे...';
+      statusText.style.color = '#4ade80';
+      video.play();
+    });
+
+    // चित्र कॅमेऱ्यासमोरून हटल्यावर व्हिडिओ पॉज करणे
+    targetEntity.addEventListener('targetLost', () => {
+      statusText.innerText = 'कॅमेरा चित्रावर (Image Target) धरा...';
+      statusText.style.color = '#e2e8f0';
+      video.pause();
+    });
+
+    // आवाज चालू/बंद करण्यासाठी बटन
+    function toggleAudio() {
+      if (video.muted) {
+        video.muted = false;
+        soundBtn.innerText = '🔇 आवाज बंद करा';
+        soundBtn.style.backgroundColor = '#16a34a';
+      } else {
+        video.muted = true;
+        soundBtn.innerText = '🔊 आवाज सुरू करा';
+        soundBtn.style.backgroundColor = '#0284c7';
+      }
+    }
+  </script>
+
+</body>
+</html>
